@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remote Guarding - Watch Guard Security</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        h1, h2, h3, .brand-font { font-family: 'Oswald', sans-serif; }
+        .reveal-item { opacity: 0; transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal-visible { opacity: 1; transform: translate(0, 0) !important; }
+        .reveal-up { transform: translateY(40px); }
+        
+        /* FAQ Transition */
+        .faq-content {
+            transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+        }
+        .faq-open .faq-content {
+            max-height: 500px;
+            opacity: 1;
+        }
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+        .faq-open .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Nav Link Hover Animation - Enhanced Pill Effect */
+        .nav-link {
+            padding: 0.6rem 1.2rem;
+            border-radius: 0.75rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            color: #475569; /* slate-600 */
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+        
+        /* Apply hover effect on hover OR when parent group is hovered (for dropdown) OR when active */
+        .nav-link:hover,
+        .group:hover > .nav-link,
+        .nav-link.active {
+            background-color: #eff6ff; /* blue-50 */
+            color: #2563eb; /* blue-600 */
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15); /* Soft blue shadow */
+            transform: translateY(-1px); /* Subtle lift */
+        }
+        
+        .nav-link:active {
+            transform: translateY(0);
+            box-shadow: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 selection:bg-red-100 selection:text-red-900 overflow-x-hidden">
+
+    <!-- Navigation (Sticky) -->
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md shadow-md border-b border-slate-100">
+        <div class="container mx-auto px-4 md:px-6 h-20 flex justify-between items-center relative z-50">
+            <!-- Logo -->
+            <a href="index.html" class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center text-white shadow-lg shadow-blue-600/30">
+                    <i data-lucide="camera" width="20"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-slate-900 leading-none tracking-tight">WATCH GUARD</h1>
+                    <p class="text-[10px] font-bold text-blue-600 tracking-[0.2em] uppercase">Services</p>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-2 text-sm font-bold text-slate-600">
+                <a href="index.html" class="nav-link">Home</a>
+                
+                <!-- Services Dropdown -->
+                <div class="relative group h-20 flex items-center">
+                    <!-- Added 'active' class here since this page is a Service -->
+                    <button class="nav-link active flex items-center gap-1">
+                        Services
+                        <i data-lucide="chevron-down" width="16" class="transition-transform duration-300 group-hover:-rotate-180"></i>
+                    </button>
+                    
+                    <!-- Dropdown Panel -->
+                    <div class="absolute top-full -left-4 w-72 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+                        <div class="bg-white rounded-xl shadow-xl border border-slate-100 overflow-hidden ring-1 ring-black/5">
+                            <div class="p-2 space-y-1">
+                                <a href="service-live-monitoring.html" class="block px-4 py-3 rounded-lg hover:bg-blue-50 transition-colors group/item">
+                                    <div class="flex items-center gap-3 mb-1">
+                                        <i data-lucide="eye" width="16" class="text-blue-600"></i>
+                                        <span class="font-bold text-slate-900 group-hover/item:text-blue-700">Live Video Monitoring</span>
+                                    </div>
+                                    <p class="text-xs text-slate-500 pl-7">24/7 Real-time proactive surveillance</p>
+                                </a>
+                                <a href="service-industrial-perimeter.html" class="block px-4 py-3 rounded-lg hover:bg-blue-50 transition-colors group/item">
+                                    <div class="flex items-center gap-3 mb-1">
+                                        <i data-lucide="truck" width="16" class="text-blue-600"></i>
+                                        <span class="font-bold text-slate-900 group-hover/item:text-blue-700">Industrial Perimeter</span>
+                                    </div>
+                                    <p class="text-xs text-slate-500 pl-7">Secure truck yards & factories</p>
+                                </a>
+                                <a href="service-remote-guarding.html" class="block px-4 py-3 rounded-lg hover:bg-blue-50 transition-colors group/item">
+                                    <div class="flex items-center gap-3 mb-1">
+                                        <i data-lucide="radio" width="16" class="text-blue-600"></i>
+                                        <span class="font-bold text-slate-900 group-hover/item:text-blue-700">Remote Guarding</span>
+                                    </div>
+                                    <p class="text-xs text-slate-500 pl-7">Two-way audio intervention</p>
+                                </a>
+                                <a href="service-virtual-gate.html" class="block px-4 py-3 rounded-lg hover:bg-blue-50 transition-colors group/item">
+                                    <div class="flex items-center gap-3 mb-1">
+                                        <i data-lucide="boom-box" width="16" class="text-blue-600"></i>
+                                        <span class="font-bold text-slate-900 group-hover/item:text-blue-700">Virtual Gate Guard</span>
+                                    </div>
+                                    <p class="text-xs text-slate-500 pl-7">Access control management</p>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="sectors.html" class="nav-link">Sectors</a>
+                <a href="about.html" class="nav-link">About</a>
+                
+                <a href="contact.html" class="bg-slate-900 hover:bg-blue-600 text-white px-6 py-2.5 rounded-lg font-bold transition-all shadow-lg flex items-center gap-2 hover:shadow-blue-600/20 transform hover:-translate-y-0.5 ml-4">
+                    <span>Request Quote</span>
+                    <i data-lucide="arrow-right" width="16"></i>
+                </a>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+             <button id="mobile-menu-btn" class="md:hidden text-slate-900 z-50 p-2 relative hover:bg-slate-100 rounded-md transition-colors">
+                <i data-lucide="menu" width="28"></i>
+            </button>
+        </div>
+    </nav>
+    
+    <!-- Mobile Menu Overlay (Moved outside of NAV to fix clipping) -->
+    <div id="mobile-menu" class="md:hidden fixed inset-0 bg-white z-40 transition-transform duration-300 ease-in-out translate-x-full overflow-y-auto">
+        <div class="flex flex-col items-center pt-24 pb-10 px-6 space-y-6 min-h-screen">
+            <a href="index.html" class="text-2xl font-bold text-slate-800 hover:text-blue-600 transition-colors" onclick="closeMenu()">Home</a>
+            
+            <!-- Mobile Services List -->
+            <div class="w-full bg-slate-50 rounded-2xl p-6 space-y-4 shadow-inner border border-slate-100">
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-widest text-center mb-4">Our Services</p>
+                <a href="service-live-monitoring.html" onclick="closeMenu()" class="flex items-center justify-center gap-2 text-lg font-bold text-slate-700 hover:text-blue-600">
+                    <i data-lucide="eye" width="18"></i> Live Video Monitoring
+                </a>
+                <a href="service-industrial-perimeter.html" onclick="closeMenu()" class="flex items-center justify-center gap-2 text-lg font-bold text-slate-700 hover:text-blue-600">
+                    <i data-lucide="truck" width="18"></i> Industrial Perimeter
+                </a>
+                <a href="service-remote-guarding.html" onclick="closeMenu()" class="flex items-center justify-center gap-2 text-lg font-bold text-slate-700 hover:text-blue-600">
+                    <i data-lucide="radio" width="18"></i> Remote Guarding
+                </a>
+                <a href="service-virtual-gate.html" onclick="closeMenu()" class="flex items-center justify-center gap-2 text-lg font-bold text-slate-700 hover:text-blue-600">
+                    <i data-lucide="boom-box" width="18"></i> Virtual Gate Guard
+                </a>
+            </div>
+
+            <a href="sectors.html" class="text-2xl font-bold text-slate-800 hover:text-blue-600 transition-colors" onclick="closeMenu()">Sectors</a>
+            <a href="about.html" class="text-2xl font-bold text-slate-800 hover:text-blue-600 transition-colors" onclick="closeMenu()">About Us</a>
+            <a href="contact.html" class="w-full max-w-xs bg-blue-600 text-white text-center py-4 rounded-xl font-bold text-xl shadow-lg shadow-blue-600/30" onclick="closeMenu()">Contact Us</a>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <header class="pt-32 pb-20 bg-slate-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-30">
+            <img src="https://images.unsplash.com/photo-1590247813693-5541d1c609fd?q=80&w=2009&auto=format&fit=crop" class="w-full h-full object-cover">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/90 to-transparent"></div>
+        <div class="container mx-auto px-4 md:px-6 relative z-10">
+            <a href="services.html" class="inline-flex items-center gap-2 text-red-400 font-bold text-sm mb-6 hover:text-white transition-colors">
+                <i data-lucide="arrow-left" width="16"></i> Back to Catalog
+            </a>
+            <h1 class="text-4xl md:text-6xl font-bold mb-6">REMOTE AUDIO GUARDING</h1>
+            <p class="text-slate-400 max-w-2xl text-lg leading-relaxed">
+                Stop crime before it happens with Intelligent Voice-Down technology. Our agents speak directly to intruders through loudspeakers, startling them and forcing them to flee immediately.
+            </p>
+        </div>
+    </header>
+
+    <!-- Content -->
+    <main class="container mx-auto px-4 md:px-6 py-16">
+        <div class="grid lg:grid-cols-3 gap-12">
+            
+            <!-- Main Details -->
+            <div class="lg:col-span-2 space-y-12">
+                <section class="reveal-item reveal-up">
+                    <h2 class="text-3xl font-bold text-slate-900 mb-6">The Power of Voice</h2>
+                    <p class="text-slate-600 mb-6 leading-relaxed">
+                        Security cameras observe. Alarms make noise. But a human voice commanding "Step away from the vehicle, police have been notified" is psychologically overwhelming for a criminal.
+                    </p>
+                    <div class="bg-white border border-slate-200 rounded-xl shadow-lg p-8 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 bg-red-100 text-red-600 px-4 py-1 rounded-bl-xl font-bold text-xs uppercase">Scenario</div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-red-600 rounded-full flex items-center justify-center text-white flex-shrink-0">
+                                <i data-lucide="mic-2" width="24"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg mb-2">Live Intervention Example</h3>
+                                <p class="text-slate-600 italic">"Attention! You in the black hoodie near the generator. This is private security. You are being recorded. Leave the area immediately or you will be arrested."</p>
+                                <p class="text-green-600 font-bold text-sm mt-4">Result: 98% of intruders flee instantly.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Economics Section -->
+                <section class="reveal-item reveal-up bg-slate-50 p-8 rounded-2xl border border-slate-200">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-6">The Economics: Audio Intervention</h2>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- Passive Security -->
+                        <div class="bg-white p-6 rounded-xl border border-red-100 shadow-sm relative overflow-hidden group hover:border-red-200 transition-colors">
+                            <div class="absolute top-0 right-0 w-16 h-16 bg-red-50 rounded-bl-full -mr-8 -mt-8"></div>
+                            <h3 class="font-bold text-red-600 mb-4 flex items-center gap-2"><i data-lucide="bell-off" width="20"></i> Passive Alarms</h3>
+                            <ul class="space-y-3 text-sm text-slate-600 mb-6">
+                                <li class="flex items-center gap-2"><span class="text-red-500 font-bold">×</span> Ignored by criminals</li>
+                                <li class="flex items-center gap-2"><span class="text-red-500 font-bold">×</span> High false alarm fines</li>
+                                <li class="flex items-center gap-2"><span class="text-red-500 font-bold">×</span> Police deprioritize response</li>
+                                <li class="flex items-center gap-2"><span class="text-red-500 font-bold">×</span> Damage happens before arrival</li>
+                            </ul>
+                            <div class="pt-4 border-t border-slate-100">
+                                <p class="text-xs text-slate-400 uppercase font-bold">Risk Level</p>
+                                <p class="text-xl font-bold text-slate-900">High Liability & Loss</p>
+                            </div>
+                        </div>
+
+                        <!-- Active Audio -->
+                        <div class="bg-white p-6 rounded-xl border border-green-100 shadow-sm relative overflow-hidden group hover:border-green-200 transition-colors">
+                            <div class="absolute top-0 right-0 w-16 h-16 bg-green-50 rounded-bl-full -mr-8 -mt-8"></div>
+                            <h3 class="font-bold text-green-600 mb-4 flex items-center gap-2"><i data-lucide="mic" width="20"></i> Active Voice</h3>
+                            <ul class="space-y-3 text-sm text-slate-600 mb-6">
+                                <li class="flex items-center gap-2"><span class="text-green-500 font-bold">✓</span> Immediate psychological impact</li>
+                                <li class="flex items-center gap-2"><span class="text-green-500 font-bold">✓</span> Verifiable police dispatch</li>
+                                <li class="flex items-center gap-2"><span class="text-green-500 font-bold">✓</span> Stops crime in progress</li>
+                                <li class="flex items-center gap-2"><span class="text-green-500 font-bold">✓</span> Reduced insurance premiums</li>
+                            </ul>
+                            <div class="pt-4 border-t border-slate-100">
+                                <p class="text-xs text-slate-400 uppercase font-bold">Value</p>
+                                <a href="contact.html" class="text-xl font-bold text-blue-600 hover:text-blue-800 transition-colors inline-flex items-center gap-1">Request Audit <i data-lucide="arrow-right" width="16"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Escalation Protocol -->
+                <section class="reveal-item reveal-up">
+                    <h2 class="text-3xl font-bold text-slate-900 mb-6">Audio Escalation Matrix</h2>
+                    <p class="text-slate-600 mb-6">
+                        We don't just shout. Our agents use intelligent judgment. The tone of voice changes based on the behavior of the individual.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4 p-4 rounded-lg bg-green-50 border border-green-100">
+                            <div class="font-bold text-green-700 w-24 flex-shrink-0">Level 1: Advisory</div>
+                            <div>
+                                <p class="text-sm font-bold text-slate-900 mb-1">Non-threatening behavior (e.g., loitering teens)</p>
+                                <p class="text-xs text-slate-500 italic">"Good evening. This is a private area. Please be advised that the facility is closed. Thank you for exiting."</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 rounded-lg bg-yellow-50 border border-yellow-100">
+                            <div class="font-bold text-yellow-700 w-24 flex-shrink-0">Level 2: Warning</div>
+                            <div>
+                                <p class="text-sm font-bold text-slate-900 mb-1">Suspicious activity (e.g., looking into cars)</p>
+                                <p class="text-xs text-slate-500 italic">"Security Alert. You in the blue jacket. Step away from the vehicle. Your actions are being recorded and monitored."</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 rounded-lg bg-red-50 border border-red-100">
+                            <div class="font-bold text-red-700 w-24 flex-shrink-0">Level 3: Critical</div>
+                            <div>
+                                <p class="text-sm font-bold text-slate-900 mb-1">Criminal intent (e.g., breaking glass, fence climbing)</p>
+                                <p class="text-xs text-slate-500 italic">"STOP! THIS IS SECURITY. POLICE HAVE BEEN DISPATCHED. LEAVE THE PREMISES IMMEDIATELY OR YOU WILL BE ARRESTED."</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Statistics Section -->
+                <section class="reveal-item reveal-up">
+                    <h2 class="text-3xl font-bold text-slate-900 mb-6">The Impact</h2>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                        <div class="p-4 bg-slate-50 rounded-xl">
+                            <div class="text-3xl font-bold text-red-600 mb-1">98%</div>
+                            <div class="text-xs text-slate-500 font-bold uppercase">Deterrence Rate</div>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-xl">
+                            <div class="text-3xl font-bold text-red-600 mb-1">0</div>
+                            <div class="text-xs text-slate-500 font-bold uppercase">False Arrests</div>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-xl">
+                            <div class="text-3xl font-bold text-red-600 mb-1">40%</div>
+                            <div class="text-xs text-slate-500 font-bold uppercase">Lower Insurance</div>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-xl">
+                            <div class="text-3xl font-bold text-red-600 mb-1">24/7</div>
+                            <div class="text-xs text-slate-500 font-bold uppercase">Peace of Mind</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FAQ -->
+                <section class="reveal-item reveal-up">
+                    <h2 class="text-3xl font-bold text-slate-900 mb-6">Frequently Asked Questions</h2>
+                    <div class="space-y-4">
+                        <div class="bg-white border border-slate-200 rounded-lg overflow-hidden shadow-sm faq-item">
+                            <button class="w-full flex items-center justify-between p-5 text-left focus:outline-none" onclick="toggleFaq(this)">
+                                <h4 class="font-bold text-slate-900">Can intruders disable the speakers?</h4>
+                                <i data-lucide="chevron-down" class="text-slate-400 faq-icon transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-content bg-slate-50 px-5 pb-5">
+                                <div class="pt-2 text-slate-500 text-sm border-t border-slate-200">
+                                    Our speakers are typically mounted high out of reach (12ft+) and are vandal-resistant. If a speaker wire is cut, our system detects the fault instantly and we dispatch a patrol.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-lg overflow-hidden shadow-sm faq-item">
+                            <button class="w-full flex items-center justify-between p-5 text-left focus:outline-none" onclick="toggleFaq(this)">
+                                <h4 class="font-bold text-slate-900">Is the audio live or pre-recorded?</h4>
+                                <i data-lucide="chevron-down" class="text-slate-400 faq-icon transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-content bg-slate-50 px-5 pb-5">
+                                <div class="pt-2 text-slate-500 text-sm border-t border-slate-200">
+                                    We use both. Instant pre-recorded messages are triggered by smart detection for faster response, followed immediately by live human voice intervention for specific instructions.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-lg overflow-hidden shadow-sm faq-item">
+                            <button class="w-full flex items-center justify-between p-5 text-left focus:outline-none" onclick="toggleFaq(this)">
+                                <h4 class="font-bold text-slate-900">Is this legal in residential areas?</h4>
+                                <i data-lucide="chevron-down" class="text-slate-400 faq-icon transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-content bg-slate-50 px-5 pb-5">
+                                <div class="pt-2 text-slate-500 text-sm border-t border-slate-200">
+                                    Yes. We adhere to local noise ordinances. In residential zones, we use directional speakers and lower volumes for non-critical warnings, only escalating volume for confirmed criminal threats.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="lg:col-span-1">
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 sticky top-28 shadow-lg">
+                    <h3 class="text-xl font-bold text-slate-900 mb-4">Service Highlights</h3>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-2 text-sm text-slate-600"><i data-lucide="check" class="text-green-500 flex-shrink-0" width="16"></i> 120dB Loudspeakers</li>
+                        <li class="flex items-center gap-2 text-sm text-slate-600"><i data-lucide="check" class="text-green-500 flex-shrink-0" width="16"></i> Pre-recorded or Live</li>
+                        <li class="flex items-center gap-2 text-sm text-slate-600"><i data-lucide="check" class="text-green-500 flex-shrink-0" width="16"></i> Zoning Capabilities</li>
+                        <li class="flex items-center gap-2 text-sm text-slate-600"><i data-lucide="check" class="text-green-500 flex-shrink-0" width="16"></i> Stops Crime Instantly</li>
+                    </ul>
+                    <div class="bg-white p-4 rounded-xl border border-slate-100 mb-6">
+                        <p class="text-xs font-bold text-slate-400 uppercase mb-1">Ideal For</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-red-50 text-red-600 px-2 py-1 rounded text-xs font-bold">Dealerships</span>
+                            <span class="bg-red-50 text-red-600 px-2 py-1 rounded text-xs font-bold">Schools</span>
+                            <span class="bg-red-50 text-red-600 px-2 py-1 rounded text-xs font-bold">Parking Lots</span>
+                        </div>
+                    </div>
+                    <button onclick="window.location.href='contact.html'" class="w-full bg-slate-900 hover:bg-blue-600 text-white font-bold py-3 rounded-lg transition-colors shadow-lg">
+                        Talk to an Expert
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 pt-16 pb-8 border-t border-slate-800">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                
+                <!-- Brand Column -->
+                <div class="space-y-6">
+                    <div class="flex items-center gap-2">
+                        <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center text-white">
+                            <i data-lucide="camera" width="20"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white leading-none tracking-tight">WATCH GUARD</h3>
+                            <p class="text-[10px] font-bold text-blue-500 tracking-[0.2em] uppercase">24/7 Security</p>
+                        </div>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Punjab's premier AI-powered security solution. We provide proactive surveillance for industrial, commercial, and residential properties across Northern India.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-8 h-8 rounded bg-slate-800 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-colors"><i data-lucide="facebook" width="16"></i></a>
+                        <a href="#" class="w-8 h-8 rounded bg-slate-800 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-colors"><i data-lucide="twitter" width="16"></i></a>
+                        <a href="#" class="w-8 h-8 rounded bg-slate-800 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-colors"><i data-lucide="instagram" width="16"></i></a>
+                        <a href="#" class="w-8 h-8 rounded bg-slate-800 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-colors"><i data-lucide="linkedin" width="16"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-bold uppercase tracking-wider mb-6">Quick Links</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#home" class="hover:text-blue-500 transition-colors flex items-center gap-2"><i data-lucide="chevron-right" width="14"></i> Home</a></li>
+                        <li><a href="#about" class="hover:text-blue-500 transition-colors flex items-center gap-2"><i data-lucide="chevron-right" width="14"></i> About Us</a></li>
+                        <li><a href="#services" class="hover:text-blue-500 transition-colors flex items-center gap-2"><i data-lucide="chevron-right" width="14"></i> Services</a></li>
+                        <li><a href="#sectors" class="hover:text-blue-500 transition-colors flex items-center gap-2"><i data-lucide="chevron-right" width="14"></i> Sectors</a></li>
+                        <li><a href="#contact" class="hover:text-blue-500 transition-colors flex items-center gap-2"><i data-lucide="chevron-right" width="14"></i> Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h4 class="text-white font-bold uppercase tracking-wider mb-6">Our Services</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-blue-500 transition-colors">Live Video Monitoring</a></li>
+                        <li><a href="#" class="hover:text-blue-500 transition-colors">Truck Yard Security</a></li>
+                        <li><a href="#" class="hover:text-blue-500 transition-colors">Industrial Perimeter</a></li>
+                        <li><a href="#" class="hover:text-blue-500 transition-colors">Remote Guarding</a></li>
+                        <li><a href="#" class="hover:text-blue-500 transition-colors">Virtual Gate Guard</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter / Contact -->
+                <div>
+                    <h4 class="text-white font-bold uppercase tracking-wider mb-6">Stay Protected</h4>
+                    <p class="text-xs text-slate-400 mb-4">Subscribe for security tips and industry news.</p>
+                    <div class="flex gap-2 mb-6">
+                        <input type="email" placeholder="Email Address" class="bg-slate-800 border border-slate-700 text-white px-4 py-2 rounded text-sm focus:outline-none focus:border-blue-500 w-full" />
+                        <button class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded transition-colors">
+                            <i data-lucide="arrow-right" width="16"></i>
+                        </button>
+                    </div>
+                    <div class="text-sm">
+                        <p class="font-bold text-white mb-1">Head Office</p>
+                        <p class="text-slate-400">Sector 82, JLPL Industrial Area,<br/>Mohali, Punjab 140308</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-slate-500 gap-4">
+                <p>&copy; 2025 Watch Guard 24/7. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                    <a href="#" class="hover:text-white transition-colors">Sitemap</a>
+                </div>
+                <p>Designed for Punjab's Safety.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Global functions for menu
+        const toggleMenu = () => {
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            
+            if (mobileMenu.classList.contains('translate-x-full')) {
+                // Open menu
+                mobileMenu.classList.remove('translate-x-full');
+                mobileMenu.classList.add('translate-x-0');
+                // Change icon to X
+                mobileMenuBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+                document.body.style.overflow = 'hidden'; // Prevent scrolling
+            } else {
+                // Close menu
+                mobileMenu.classList.add('translate-x-full');
+                mobileMenu.classList.remove('translate-x-0');
+                // Change icon back to Menu
+                mobileMenuBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>';
+                document.body.style.overflow = 'auto'; // Restore scrolling
+            }
+        };
+
+        const closeMenu = () => {
+             const mobileMenu = document.getElementById('mobile-menu');
+             const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+             
+             mobileMenu.classList.add('translate-x-full');
+             mobileMenu.classList.remove('translate-x-0');
+             mobileMenuBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>';
+             document.body.style.overflow = 'auto';
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            
+            // Attach toggle to button
+            document.getElementById('mobile-menu-btn').addEventListener('click', toggleMenu);
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('reveal-visible'); });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.reveal-item').forEach(el => observer.observe(el));
+
+            // FAQ Logic
+            window.toggleFaq = function(button) {
+                const item = button.closest('.faq-item');
+                const wasOpen = item.classList.contains('faq-open');
+                document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('faq-open'));
+                if (!wasOpen) item.classList.add('faq-open');
+            };
+        });
+    </script>
+</body>
+</html>
